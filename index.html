@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Tập Từ Vựng – 4 Bài Học</title>
+<style>
+:root {
+  --bg:#0c0f1a; --s1:#141928; --s2:#1c2235; --s3:#232b40;
+  --border:#2d3a55; --border2:#3d4f72;
+  --accent:#5b8dee; --accent2:#7ba7f7;
+  --green:#34d399; --red:#f87171; --yellow:#fbbf24;
+  --purple:#a78bfa; --pink:#f472b6;
+  --text:#e8edf8; --muted:#8896b3; --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;}
+
+/* TOPBAR */
+.topbar{background:var(--s1);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;height:56px;position:sticky;top:0;z-index:100;}
+.logo{font-size:1rem;font-weight:800;color:var(--accent2);margin-right:24px;white-space:nowrap;}
+.logo span{color:var(--purple);}
+.nav-tabs{display:flex;height:100%;gap:2px;}
+.ntab{padding:0 18px;height:100%;display:flex;align-items:center;font-size:0.85rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap;}
+.ntab:hover{color:var(--text);}
+.ntab.active{color:var(--accent2);border-bottom-color:var(--accent);}
+
+/* LESSON BAR */
+.lesson-bar{background:var(--s2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.lesson-bar>span{font-size:0.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+.lbtn{padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:var(--s1);color:var(--muted);font-size:0.82rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.lbtn:hover{border-color:var(--accent);color:var(--accent2);}
+.lbtn.active{background:rgba(91,141,238,.18);border-color:var(--accent);color:var(--accent2);}
+.lbtn.all{background:rgba(167,139,250,.12);border-color:var(--purple);color:var(--purple);}
+.lbtn.all.active{background:rgba(167,139,250,.25);}
+
+/* PANELS */
+.panel{display:none;padding:24px;max-width:1100px;margin:0 auto;}
+.panel.active{display:block;}
+
+/* WORD LIST */
+.top-row{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap;}
+.search-wrap{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:0 14px;flex:1;max-width:360px;}
+.search-wrap input{background:none;border:none;color:var(--text);font-size:0.9rem;padding:10px 0;outline:none;width:100%;}
+.tag-filter{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{padding:5px 13px;border-radius:20px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-size:0.76rem;font-weight:600;cursor:pointer;transition:all .15s;}
+.tag.active{border-color:var(--yellow);color:var(--yellow);background:rgba(251,191,36,.1);}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;}
+.wcard{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:border-color .2s,transform .15s;}
+.wcard:hover{border-color:var(--accent);transform:translateY(-2px);}
+.wcard-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;}
+.wcard-word{font-size:1.05rem;font-weight:800;color:var(--accent2);flex:1;}
+.wcard-pos{font-size:0.7rem;color:var(--yellow);background:rgba(251,191,36,.12);border-radius:5px;padding:2px 7px;font-weight:700;white-space:nowrap;margin-top:3px;}
+.wcard-lesson{font-size:0.66rem;padding:2px 7px;border-radius:5px;font-weight:700;white-space:nowrap;margin-top:3px;}
+.wcard-lesson.l1{background:rgba(167,139,250,.15);color:var(--purple);}
+.wcard-lesson.l2{background:rgba(52,211,153,.12);color:var(--green);}
+.wcard-lesson.l3{background:rgba(251,191,36,.12);color:var(--yellow);}
+.wcard-lesson.l4{background:rgba(244,114,182,.12);color:var(--pink);}
+.wcard-meaning{font-size:0.92rem;color:var(--text);margin-bottom:6px;}
+.wcard-example{font-size:0.81rem;color:var(--muted);font-style:italic;border-left:3px solid var(--border2);padding-left:10px;line-height:1.5;}
+.wcard-note{margin-top:8px;font-size:0.78rem;color:var(--purple);background:rgba(167,139,250,.08);border-radius:6px;padding:6px 10px;}
+.abtn{background:none;border:none;color:var(--accent);cursor:pointer;font-size:1rem;padding:2px 4px;transition:transform .15s;flex-shrink:0;margin-top:2px;}
+.abtn:hover{transform:scale(1.2);}
+
+/* GRAMMAR */
+.grammar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;}
+.gcard{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:20px;}
+.gcard h3{font-size:0.95rem;font-weight:800;color:var(--purple);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.gcard h3 .badge{font-size:0.68rem;background:rgba(167,139,250,.2);border-radius:5px;padding:2px 8px;}
+.formula{background:var(--s3);border-radius:8px;padding:12px 14px;font-size:0.82rem;color:var(--accent2);font-family:'Courier New',monospace;margin-bottom:10px;line-height:1.7;}
+.formula strong{color:var(--yellow);}
+.example-box{border-left:3px solid var(--purple);padding-left:12px;font-size:0.82rem;color:var(--muted);font-style:italic;line-height:1.6;}
+.gcard .note{margin-top:10px;font-size:0.78rem;color:var(--green);background:rgba(52,211,153,.08);border-radius:6px;padding:8px 12px;}
+
+/* FLASHCARD */
+.fc-wrap{max-width:560px;margin:0 auto;}
+.fc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.fc-prog{font-size:0.85rem;color:var(--muted);}
+.fc-btns{display:flex;gap:8px;}
+.btn{padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:var(--s2);color:var(--text);cursor:pointer;font-size:0.82rem;font-weight:600;transition:all .2s;}
+.btn:hover{border-color:var(--accent);color:var(--accent2);}
+.btn-a{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn-a:hover{background:var(--accent2);border-color:var(--accent2);color:#fff;}
+.fc-scene{perspective:1200px;height:280px;cursor:pointer;margin-bottom:24px;}
+.fc-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.fc-inner.flipped{transform:rotateY(180deg);}
+.fc-face{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:32px;text-align:center;user-select:none;}
+.fc-front{background:linear-gradient(145deg,#1c2235,#141928);border:1px solid var(--border2);}
+.fc-back{background:linear-gradient(145deg,#18203a,#141928);border:1px solid var(--accent);transform:rotateY(180deg);}
+.fc-type{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px;}
+.fc-main{font-size:1.9rem;font-weight:900;color:var(--accent2);margin-bottom:6px;line-height:1.2;}
+.fc-sub{font-size:0.78rem;color:var(--yellow);margin-bottom:4px;}
+.fc-flip-hint{font-size:0.74rem;color:var(--muted);margin-top:14px;}
+.fc-answer{font-size:1.3rem;font-weight:800;color:var(--green);margin-bottom:10px;}
+.fc-ex{font-size:0.8rem;color:var(--muted);font-style:italic;max-width:380px;}
+.fc-lesson-badge{font-size:0.65rem;font-weight:700;padding:3px 9px;border-radius:10px;margin-bottom:8px;}
+.fc-lesson-badge.l1{background:rgba(167,139,250,.2);color:var(--purple);}
+.fc-lesson-badge.l2{background:rgba(52,211,153,.15);color:var(--green);}
+.fc-lesson-badge.l3{background:rgba(251,191,36,.15);color:var(--yellow);}
+.fc-lesson-badge.l4{background:rgba(244,114,182,.15);color:var(--pink);}
+.fc-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+.nav-circle{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--s2);color:var(--text);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.nav-circle:hover{border-color:var(--accent);color:var(--accent2);}
+.nav-circle:disabled{opacity:0.3;cursor:default;}
+.know-row{display:flex;gap:10px;}
+.kbtn-yes{padding:10px 22px;border-radius:22px;border:none;background:var(--green);color:#0c0f1a;font-weight:800;font-size:0.85rem;cursor:pointer;transition:opacity .2s;}
+.kbtn-no{padding:10px 22px;border-radius:22px;border:none;background:var(--red);color:#fff;font-weight:800;font-size:0.85rem;cursor:pointer;transition:opacity .2s;}
+.kbtn-yes:hover,.kbtn-no:hover{opacity:.82;}
+.stat-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.spill{background:var(--s2);border:1px solid var(--border);border-radius:20px;padding:6px 16px;font-size:0.8rem;color:var(--muted);}
+.spill b{font-weight:800;}
+.spill.g b{color:var(--green);}
+.spill.r b{color:var(--red);}
+
+/* QUIZ */
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:10px;}
+.qmode-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+.qmode{padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--s2);color:var(--muted);font-size:0.78rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.qmode.active{border-color:var(--accent);color:var(--accent2);background:rgba(91,141,238,.15);}
+.pbar{background:var(--s3);border-radius:10px;height:5px;margin-bottom:22px;}
+.pfill{background:linear-gradient(90deg,var(--accent),var(--purple));height:100%;border-radius:10px;transition:width .4s;}
+.q-box{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:26px;margin-bottom:18px;}
+.q-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;font-weight:700;}
+.q-txt{font-size:1.2rem;font-weight:800;color:var(--text);line-height:1.4;}
+.q-hint{font-size:0.82rem;color:var(--muted);margin-top:6px;font-style:italic;}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:500px){.q-opts{grid-template-columns:1fr;}}
+.opt{background:var(--s2);border:2px solid var(--border);border-radius:10px;padding:13px 16px;cursor:pointer;font-size:0.9rem;color:var(--text);text-align:left;transition:all .18s;}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--s3);}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.12);color:var(--green);}
+.opt.wrong{border-color:var(--red);background:rgba(248,113,113,.1);color:var(--red);}
+.opt:disabled{cursor:default;}
+.fb{padding:14px 18px;border-radius:10px;font-size:0.87rem;display:none;margin-bottom:16px;}
+.fb.show{display:block;}
+.fb.ok{border-left:4px solid var(--green);background:rgba(52,211,153,.08);}
+.fb.err{border-left:4px solid var(--red);background:rgba(248,113,113,.07);}
+.q-next-row{display:flex;justify-content:flex-end;}
+.result-wrap{text-align:center;padding:48px 20px;}
+.result-ring{width:120px;height:120px;border-radius:50%;border:8px solid var(--border);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;}
+.result-big{font-size:3.5rem;font-weight:900;color:var(--accent2);}
+.result-sub{font-size:1.1rem;color:var(--muted);margin:8px 0 28px;}
+.result-acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* PHRASES */
+.phrase-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;}
+.pcard{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:border-color .2s;}
+.pcard:hover{border-color:var(--purple);}
+.pcard-en{font-size:1rem;font-weight:800;color:var(--accent2);margin-bottom:6px;display:flex;align-items:center;gap:8px;}
+.pcard-vi{font-size:0.9rem;color:var(--text);margin-bottom:8px;}
+.pcard-note{font-size:0.78rem;color:var(--muted);font-style:italic;}
+.sec-head{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">📚 Vocab<span>Pro</span></div>
+  <div class="nav-tabs">
+    <div class="ntab active" onclick="goTab('list')">📋 Từ vựng</div>
+    <div class="ntab" onclick="goTab('phrase')">💬 Cụm từ</div>
+    <div class="ntab" onclick="goTab('grammar')">📐 Ngữ pháp</div>
+    <div class="ntab" onclick="goTab('flash')">🃏 Flashcard</div>
+    <div class="ntab" onclick="goTab('quiz')">✏️ Trắc nghiệm</div>
+  </div>
+</div>
+
+<div class="lesson-bar">
+  <span>Bài học:</span>
+  <button class="lbtn all active" id="lb-all" onclick="setLesson('all')">🎯 Tất cả</button>
+  <button class="lbtn" id="lb-1" onclick="setLesson('1')">🟣 Bài 1 – Grammar &amp; Opinion</button>
+  <button class="lbtn" id="lb-2" onclick="setLesson('2')">🟢 Bài 2 – Payment Terms</button>
+  <button class="lbtn" id="lb-3" onclick="setLesson('3')">🟡 Bài 3 – Space &amp; Stories</button>
+  <button class="lbtn" id="lb-4" onclick="setLesson('4')">🩷 Bài 4 – IELTS Listening</button>
+</div>
+
+<!-- PANEL: WORD LIST -->
+<div class="panel active" id="tab-list">
+  <div class="top-row">
+    <div class="search-wrap">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input placeholder="Tìm từ vựng hoặc nghĩa..." oninput="filterList(this.value)">
+    </div>
+    <div class="tag-filter">
+      <div class="tag active" onclick="setPOS('all',this)">Tất cả</div>
+      <div class="tag" onclick="setPOS('n.',this)">Danh từ</div>
+      <div class="tag" onclick="setPOS('v.',this)">Động từ</div>
+      <div class="tag" onclick="setPOS('adj.',this)">Tính từ</div>
+      <div class="tag" onclick="setPOS('phrase',this)">Cụm từ</div>
+    </div>
+  </div>
+  <div class="word-grid" id="word-grid"></div>
+</div>
+
+<!-- PANEL: PHRASES -->
+<div class="panel" id="tab-phrase">
+  <div class="sec-head">Cụm từ &amp; Idioms – Bài 1: Grammar &amp; Opinion</div>
+  <div class="phrase-grid" id="phrases-l1"></div>
+  <div class="sec-head">Cụm từ giao tiếp – Bài 2: Payment Terms</div>
+  <div class="phrase-grid" id="phrases-l2"></div>
+  <div class="sec-head">Cụm từ giao tiếp – Bài 3: Space &amp; Stories</div>
+  <div class="phrase-grid" id="phrases-l3"></div>
+  <div class="sec-head">Cụm từ hữu ích – Bài 4: IELTS Listening / Town Twinning</div>
+  <div class="phrase-grid" id="phrases-l4"></div>
+</div>
+
+<!-- PANEL: GRAMMAR -->
+<div class="panel" id="tab-grammar">
+  <div class="grammar-grid" id="grammar-grid"></div>
+</div>
+
+<!-- PANEL: FLASHCARD -->
+<div class="panel" id="tab-flash">
+  <div class="fc-wrap">
+    <div class="fc-header">
+      <div class="fc-prog" id="fc-prog">Thẻ 1 / ?</div>
+      <div class="fc-btns">
+        <button class="btn" onclick="shuffleFC()">🔀 Xáo trộn</button>
+        <button class="btn" onclick="resetFC()">↺ Reset</button>
+      </div>
+    </div>
+    <div class="fc-scene" onclick="flipFC()">
+      <div class="fc-inner" id="fc-inner">
+        <div class="fc-face fc-front">
+          <div class="fc-lesson-badge" id="fc-badge-f"></div>
+          <div class="fc-type" id="fc-type-f">TỪ VỰNG</div>
+          <div class="fc-main" id="fc-main"></div>
+          <div class="fc-sub" id="fc-sub-f"></div>
+          <button class="abtn" style="font-size:1.4rem;margin-top:8px" onclick="event.stopPropagation();speakW(curFC().word)" title="Nghe">🔊</button>
+          <div class="fc-flip-hint">Nhấp để lật xem nghĩa ↻</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-lesson-badge" id="fc-badge-b"></div>
+          <div class="fc-answer" id="fc-answer"></div>
+          <div class="fc-ex" id="fc-ex"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="nav-circle" id="fc-prev" onclick="moveFC(-1)">&#8249;</button>
+      <div class="know-row">
+        <button class="kbtn-no" onclick="markFC(false)">✗ Chưa nhớ</button>
+        <button class="kbtn-yes" onclick="markFC(true)">✓ Đã nhớ</button>
+      </div>
+      <button class="nav-circle" id="fc-next" onclick="moveFC(1)">&#8250;</button>
+    </div>
+    <div class="stat-row">
+      <div class="spill g">✓ Đã nhớ: <b id="st-k">0</b></div>
+      <div class="spill r">✗ Chưa nhớ: <b id="st-u">0</b></div>
+      <div class="spill">Còn lại: <b id="st-l">0</b></div>
+    </div>
+  </div>
+</div>
+
+<!-- PANEL: QUIZ -->
+<div class="panel" id="tab-quiz">
+  <div id="quiz-body">
+    <div class="qmode-row">
+      <span style="font-size:.78rem;color:var(--muted);line-height:2.2">Dạng:</span>
+      <button class="qmode active" id="qm-en" onclick="setQMode('en-vi')">Anh → Việt</button>
+      <button class="qmode" id="qm-vi" onclick="setQMode('vi-en')">Việt → Anh</button>
+      <button class="qmode" id="qm-ex" onclick="setQMode('fill')">Điền câu</button>
+      <button class="qmode" id="qm-ph" onclick="setQMode('phrase')">Cụm từ</button>
+      <button class="qmode" id="qm-mx" onclick="setQMode('mix')">🎲 Hỗn hợp</button>
+    </div>
+    <div class="quiz-top">
+      <span style="font-size:.85rem;color:var(--muted)" id="q-num">Câu 1</span>
+      <span style="font-size:.85rem;color:var(--muted)">✅ <span id="q-c">0</span> &nbsp;❌ <span id="q-w">0</span></span>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+    <div class="q-box">
+      <div class="q-label" id="q-lbl"></div>
+      <div class="q-txt" id="q-txt"></div>
+      <div class="q-hint" id="q-hint"></div>
+    </div>
+    <div class="q-opts" id="q-opts"></div>
+    <div class="fb" id="q-fb"></div>
+    <div class="q-next-row">
+      <button class="btn btn-a" id="q-next-btn" onclick="nextQ()" style="display:none">Câu tiếp ›</button>
+    </div>
+  </div>
+  <div class="result-wrap" id="quiz-result" style="display:none">
+    <div class="result-ring" id="res-ring"></div>
+    <div class="result-big" id="res-big"></div>
+    <div class="result-sub" id="res-sub"></div>
+    <div class="result-acts">
+      <button class="btn btn-a" onclick="startQuiz()">↺ Làm lại</button>
+      <button class="btn" onclick="shuffleAndStart()">🔀 Trộn lại</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════ DATA ═══════════════
+const VOCAB = [
+  // BÀI 1 – Grammar & Opinion
+  {w:"executive",pos:"n.",vi:"người quản lý / CEO",ex:"The CEO is the chief executive of the company.",lesson:1},
+  {w:"requirement",pos:"n.",vi:"yêu cầu, sự yêu cầu",ex:"Meeting the requirement is essential for the job.",lesson:1,note:"require (v) → requirement (n)"},
+  {w:"assistant",pos:"n.",vi:"người trợ lý",ex:"The executive's assistant manages his schedule.",lesson:1,note:"assist (v) → assistance (n)"},
+  {w:"assistance",pos:"n.",vi:"sự hỗ trợ, sự trợ giúp",ex:"She offered her assistance without hesitation.",lesson:1},
+  {w:"run errands",pos:"phrase",vi:"làm việc lặt vặt",ex:"She had to run errands all morning for her boss.",lesson:1,note:"≠ menial tasks / odd jobs (không dùng với 'run')"},
+  {w:"laundry",pos:"n.",vi:"việc giặt giũ",ex:"He did the laundry every Sunday morning.",lesson:1,note:"laundry detergent = bột giặt"},
+  {w:"gig economy",pos:"phrase",vi:"nền kinh tế Gig",ex:"Many young people work in the gig economy.",lesson:1},
+  {w:"economist",pos:"n.",vi:"nhà kinh tế học",ex:"The economist predicted a recession next year.",lesson:1,note:"economics (môn học) → economical (adj: tiết kiệm)"},
+  {w:"economical",pos:"adj.",vi:"tiết kiệm",ex:"This car is very economical on fuel.",lesson:1},
+  {w:"derivative",pos:"adj.",vi:"không nguyên bản, phái sinh",ex:"Critics said his style was too derivative.",lesson:1},
+  {w:"uninspired",pos:"adj.",vi:"tầm thường, tẻ nhạt",ex:"The film felt completely uninspired and boring.",lesson:1,note:"inspire (v) → inspiration (n)"},
+  {w:"inspiration",pos:"n.",vi:"nguồn cảm hứng",ex:"Nature is her greatest source of inspiration.",lesson:1},
+  {w:"rely on",pos:"phrase",vi:"dựa vào",ex:"Don't rely on others to solve your problems.",lesson:1,note:"heavily rely on = dựa vào một cách nặng nề"},
+  {w:"out-of-fashion",pos:"adj.",vi:"lỗi mốt, hết thời",ex:"That sound is completely out-of-fashion now.",lesson:1},
+  {w:"inspect",pos:"v.",vi:"kiểm tra kỹ, giám sát",ex:"Officials inspect the factory every quarter.",lesson:1,note:"inspection (n)"},
+  {w:"suspicious",pos:"adj.",vi:"hoài nghi, nghi ngờ",ex:"She gave him a suspicious look.",lesson:1,note:"suspect (v/n) → suspicious (adj)"},
+  {w:"survive",pos:"v.",vi:"sinh tồn, sống sót",ex:"Only the strongest survive in nature.",lesson:1,note:"survival (n)"},
+  {w:"victim",pos:"n.",vi:"nạn nhân",ex:"The victim was taken to hospital immediately.",lesson:1},
+  {w:"eyewitness",pos:"n.",vi:"nhân chứng",ex:"The eyewitness described the suspect clearly.",lesson:1},
+  {w:"completely",pos:"adv.",vi:"hoàn toàn",ex:"I completely agree with your opinion.",lesson:1,note:"complete (v) = hoàn thành"},
+  // BÀI 2 – Payment Terms
+  {w:"customer",pos:"n.",vi:"khách hàng",ex:"The customer is waiting for the invoice.",lesson:2},
+  {w:"latest",pos:"adj.",vi:"mới nhất",ex:"We discussed the latest order.",lesson:2},
+  {w:"several",pos:"adj.",vi:"một vài, nhiều",ex:"The drought lasted several months.",lesson:2},
+  {w:"drought",pos:"n.",vi:"hạn hán",ex:"The drought damaged crops across the region.",lesson:2},
+  {w:"flood",pos:"n.",vi:"lũ lụt",ex:"The flood blocked the roads for days.",lesson:2},
+  {w:"tsunami",pos:"n.",vi:"sóng thần",ex:"The tsunami hit the coast without warning.",lesson:2},
+  {w:"pandemic",pos:"n.",vi:"đại dịch",ex:"The COVID-19 pandemic affected global trade.",lesson:2},
+  {w:"transmission",pos:"n.",vi:"sự lây truyền",ex:"The transmission of the virus was very rapid.",lesson:2},
+  {w:"regulation",pos:"n.",vi:"quy định",ex:"We must follow all financial regulations.",lesson:2},
+  {w:"cash flow",pos:"n.",vi:"dòng tiền",ex:"The company is facing serious cash flow problems.",lesson:2},
+  {w:"ability",pos:"n.",vi:"năng lực, khả năng",ex:"She has the ability to solve complex problems.",lesson:2},
+  {w:"deliver",pos:"v.",vi:"giao hàng",ex:"They deliver goods on time every week.",lesson:2},
+  {w:"solve",pos:"v.",vi:"giải quyết",ex:"We solved the cash flow issue quickly.",lesson:2},
+  {w:"appreciate",pos:"v.",vi:"đánh giá cao, cảm kích",ex:"We really appreciate your patience.",lesson:2},
+  {w:"invoice",pos:"n.",vi:"hóa đơn",ex:"Please check the invoice before paying.",lesson:2},
+  {w:"payment terms",pos:"n.",vi:"điều khoản thanh toán",ex:"We agreed to 30-day payment terms.",lesson:2},
+  {w:"extension",pos:"n.",vi:"gia hạn",ex:"They requested a payment extension of 30 days.",lesson:2},
+  {w:"exception",pos:"n.",vi:"ngoại lệ",ex:"We can make an exception this time.",lesson:2},
+  {w:"confirmation",pos:"n.",vi:"xác nhận",ex:"Please send an email confirmation.",lesson:2},
+  {w:"place an order",pos:"phrase",vi:"đặt đơn hàng",ex:"We would like to place another order today.",lesson:2},
+  // BÀI 3 – Space & Stories
+  {w:"crop",pos:"n.",vi:"cây trồng",ex:"Farmers grow different crops each season.",lesson:3},
+  {w:"livestock",pos:"n.",vi:"vật nuôi",ex:"The farm raises both crops and livestock.",lesson:3},
+  {w:"pesticide",pos:"n.",vi:"thuốc diệt côn trùng",ex:"Farmers use pesticides to protect their crops.",lesson:3,note:"insect (côn trùng) → pesticide"},
+  {w:"poultry",pos:"n.",vi:"gia cầm",ex:"The farm sells poultry including chickens and ducks.",lesson:3},
+  {w:"herbivore",pos:"n.",vi:"động vật ăn cỏ",ex:"Cows and deer are common herbivores.",lesson:3,note:"carnivore (ăn thịt), omnivore (ăn tạp), vertebrate (có xương sống)"},
+  {w:"financial",pos:"adj.",vi:"thuộc về tài chính",ex:"She has serious financial problems.",lesson:3,note:"finance (n) → financial (adj)"},
+  {w:"accounting",pos:"n.",vi:"kế toán",ex:"She studied accounting at university.",lesson:3},
+  {w:"patience",pos:"n.",vi:"sự kiên nhẫn",ex:"Learning a language requires patience.",lesson:3,note:"patient (adj: kiên nhẫn / n: bệnh nhân)"},
+  {w:"facial expression",pos:"phrase",vi:"biểu cảm trên gương mặt",ex:"His facial expression showed he was worried.",lesson:3},
+  {w:"surgeon",pos:"n.",vi:"bác sĩ phẫu thuật",ex:"The surgeon performed a successful operation.",lesson:3,note:"surgery (n) → plastic surgery (phẫu thuật thẩm mỹ)"},
+  {w:"precision",pos:"n.",vi:"sự chuẩn xác (hành động/thao tác)",ex:"The surgeon worked with great precision.",lesson:3,note:"≠ accuracy (chính xác về đáp án)"},
+  {w:"meteorite",pos:"n.",vi:"thiên thạch",ex:"A meteorite landed in the desert last year.",lesson:3},
+  {w:"comet",pos:"n.",vi:"sao chổi",ex:"Halley's Comet appears every 75 years.",lesson:3},
+  {w:"gravity",pos:"n.",vi:"trọng lực",ex:"Mars has about 38% of Earth's gravity.",lesson:3},
+  {w:"astronaut",pos:"n.",vi:"phi hành gia",ex:"The astronaut floated in zero gravity.",lesson:3,note:"astronomical (adj: thuộc về thiên văn)"},
+  {w:"astronomical unit",pos:"n.",vi:"đơn vị thiên văn (AU)",ex:"Earth is 1 astronomical unit from the Sun.",lesson:3},
+  {w:"isolation",pos:"n.",vi:"sự cô lập, sự cô đơn",ex:"He lived in complete isolation for months.",lesson:3,note:"A kingdom of isolation (Let It Go)"},
+  {w:"kingdom",pos:"n.",vi:"vương quốc",ex:"The story is set in a magical kingdom.",lesson:3,note:"animal kingdom = giới động vật"},
+  {w:"footprint",pos:"n.",vi:"dấu chân",ex:"Not a footprint to be seen in the snow.",lesson:3},
+  {w:"freeze",pos:"v.",vi:"đóng băng, làm lạnh",ex:"The lake freezes every winter.",lesson:3,note:"frozen (adj) = bị đóng băng"},
+  {w:"crystallize",pos:"v.",vi:"kết tinh; trở nên rõ ràng",ex:"Her ideas finally crystallized into a plan.",lesson:3},
+  {w:"rebellious",pos:"adj.",vi:"nổi loạn, bướng bỉnh",ex:"The teenager became rebellious at school.",lesson:3,note:"rebel (n: kẻ nổi loạn) → rebellion (n)"},
+  {w:"squint",pos:"v.",vi:"nheo mắt",ex:"He squinted against the bright sunlight.",lesson:3},
+  {w:"lodge a complaint",pos:"phrase",vi:"đệ đơn khiếu nại / kiện",ex:"She lodged a complaint against the company.",lesson:3,note:"get lodged in = get stuck in = bị kẹt"},
+  {w:"used to + V",pos:"phrase",vi:"đã từng làm gì (quá khứ)",ex:"I used to live in the countryside.",lesson:3,note:"get used to V-ing/N = quen với việc gì"},
+  {w:"measure",pos:"n./v.",vi:"biện pháp; đo lường",ex:"The government took emergency measures.",lesson:3,note:"take measures = thực hiện biện pháp"},
+  {w:"similarity",pos:"n.",vi:"điểm giống nhau",ex:"There are many similarities between Mars and Earth.",lesson:3,note:"similar (adj) ↔ difference / different"},
+  {w:"atmosphere",pos:"n.",vi:"bầu khí quyển",ex:"Mars has almost no atmosphere compared to Earth.",lesson:3},
+  {w:"hoof",pos:"n.",vi:"móng guốc (ngựa, bò...)",ex:"The horse's hooves made a loud sound on the road.",lesson:3},
+  {w:"ruddy",pos:"adj.",vi:"đỏ hồng (da mặt)",ex:"His face turned ruddy in the summer heat.",lesson:3},
+  {w:"patch",pos:"n.",vi:"mảng, vùng nhỏ; miếng vá",ex:"There was a damp patch of sweat on his shirt.",lesson:3},
+  {w:"distant",pos:"adj.",vi:"xa xôi",ex:"She gazed at the distant mountains.",lesson:3,note:"distance (n) = khoảng cách"},
+  // BÀI 4 – IELTS Listening / Town Twinning
+  {w:"acre",pos:"n.",vi:"mẫu Anh (≈4047m²)",ex:"The park covers 170 acres of land.",lesson:4,note:"hectare = 10,000m²"},
+  {w:"hectare",pos:"n.",vi:"héc-ta (10,000m²)",ex:"That is 69 hectares of protected land.",lesson:4},
+  {w:"habitat",pos:"n.",vi:"môi trường sống",ex:"There are three main types of habitat in the park.",lesson:4,note:"adapt – habitat – species: bộ 3 từ quan trọng"},
+  {w:"wetland",pos:"n.",vi:"vùng đất ngập nước",ex:"Wetland habitats support many species of birds.",lesson:4},
+  {w:"grassland",pos:"n.",vi:"đồng cỏ",ex:"Open grassland is home to many insects.",lesson:4},
+  {w:"woodland",pos:"n.",vi:"đất rừng, rừng cây",ex:"Ancient woodland takes hundreds of years to develop.",lesson:4},
+  {w:"well established",pos:"adj.",vi:"được hình thành/phát triển lâu năm",ex:"The woods are well established and varied.",lesson:4},
+  {w:"plantation",pos:"n.",vi:"rừng trồng, đồn điền",ex:"They planted an oak plantation last decade.",lesson:4},
+  {w:"gravel pit",pos:"n.",vi:"hố khai thác sỏi",ex:"The old gravel pit filled with water over the years.",lesson:4,note:"gravel (n) = sỏi / extract (v) = khai thác"},
+  {w:"species",pos:"n.",vi:"loài (sinh vật)",ex:"The park supports many different species of birds.",lesson:4},
+  {w:"stream",pos:"n.",vi:"suối, dòng nước nhỏ",ex:"A stream flows through the centre of the park.",lesson:4},
+  {w:"ranger",pos:"n.",vi:"kiểm lâm viên",ex:"The park ranger showed us around the nature reserve.",lesson:4},
+  {w:"educational visit",pos:"phrase",vi:"chuyến tham quan học tập",ex:"Schools organise educational visits to the park.",lesson:4},
+  {w:"adapt",pos:"v.",vi:"điều chỉnh, thích ứng",ex:"Animals must adapt to survive in changing habitats.",lesson:4,note:"adapt – habitat – species"},
+  {w:"navigate",pos:"v.",vi:"định hướng, tìm đường",ex:"Students learned to navigate using a compass.",lesson:4},
+  {w:"compass",pos:"n.",vi:"la bàn",ex:"She used a compass to find the way through the woods.",lesson:4},
+  {w:"analyse data",pos:"phrase",vi:"phân tích dữ liệu",ex:"Students collect and analyse data about wildlife.",lesson:4},
+  {w:"self-confidence",pos:"n.",vi:"sự tự tin",ex:"Outdoor learning gives children greater self-confidence.",lesson:4},
+  {w:"rhythm",pos:"n.",vi:"nhịp điệu",ex:"The children explored rhythm and tempo in the forest.",lesson:4},
+  {w:"tempo",pos:"n.",vi:"nhịp độ (âm nhạc)",ex:"The tempo of the song gradually increased.",lesson:4},
+  {w:"twinning",pos:"n.",vi:"kết nghĩa (giữa hai thành phố)",ex:"The twinning link between our towns was established 25 years ago.",lesson:4},
+  {w:"establish",pos:"v.",vi:"thiết lập, xây dựng",ex:"They established a twinning link with a French town.",lesson:4},
+  {w:"go from strength to strength",pos:"idiom",vi:"ngày càng phát triển mạnh mẽ",ex:"The relationship has gone from strength to strength.",lesson:4},
+  {w:"municipal",pos:"adj.",vi:"thuộc về thành phố/thị trấn",ex:"They built a footbridge in the municipal park.",lesson:4},
+  {w:"footbridge",pos:"n.",vi:"cầu đi bộ",ex:"The twinning gift was a new footbridge in the park.",lesson:4},
+  {w:"fundraising",pos:"n.",vi:"gây quỹ",ex:"Fundraising events support the association's activities.",lesson:4},
+  {w:"well attended",pos:"adj.",vi:"có đông người tham dự",ex:"The pancake evening was well attended.",lesson:4,note:"attend (v) → attendance (n) → attendee (n)"},
+  {w:"record profits",pos:"phrase",vi:"lợi nhuận kỷ lục",ex:"The fundraiser made record profits this year.",lesson:4,note:"record (n: kỷ lục) / record (v: ghi âm/ghi hình)"},
+  {w:"demonstration",pos:"n.",vi:"buổi trình diễn/hướng dẫn",ex:"Everyone enjoyed the demonstration of French cookery.",lesson:4,note:"demonstrate (v) → demonstration (n)"},
+  {w:"venue",pos:"n.",vi:"địa điểm tổ chức sự kiện",ex:"Numbers were limited because of the venue size.",lesson:4},
+  {w:"stroll around",pos:"phrase",vi:"đi dạo thong thả",ex:"The market is a great place to stroll around.",lesson:4},
+  {w:"quiz night",pos:"n.",vi:"đêm thi đố vui",ex:"Toby organised our special quiz night.",lesson:4},
+  {w:"present the prizes",pos:"phrase",vi:"trao giải thưởng",ex:"He organised the quiz night and presented the prizes.",lesson:4,note:"prize ≠ price / consolation prize = giải khuyến khích"},
+  {w:"grounds",pos:"n.",vi:"khuôn viên (của dinh thự)",ex:"There is a farm shop in the grounds.",lesson:4},
+  {w:"farm shop",pos:"n.",vi:"cửa hàng nông sản",ex:"Visitors can buy local produce at the farm shop.",lesson:4},
+  {w:"stables",pos:"n.",vi:"chuồng ngựa",ex:"The shop is located in the old stables.",lesson:4,note:"stable (adj) = ổn định ≠ volatile (bất ổn)"},
+  {w:"courtyard",pos:"n.",vi:"sân trong (bao quanh bởi tường)",ex:"The buildings are built around a courtyard.",lesson:4},
+  {w:"adventure playground",pos:"n.",vi:"khu vui chơi mạo hiểm",ex:"Children were most interested in the adventure playground.",lesson:4},
+  {w:"fork in a path",pos:"n.",vi:"ngã rẽ, chỗ đường chia nhánh",ex:"When the path forks, take the right-hand path.",lesson:4},
+  {w:"rectangular",pos:"adj.",vi:"hình chữ nhật",ex:"The kitchen gardens are rectangular and walled.",lesson:4},
+  {w:"patent",pos:"n.",vi:"bằng sáng chế",ex:"She filed a patent for her new invention.",lesson:4,note:"patent ≠ patience"},
+  {w:"authorize",pos:"v.",vi:"ủy quyền, cấp phép",ex:"The manager authorized the payment.",lesson:4,note:"authority (n: chính quyền) → authorize (v)"}
+];
+
+const PHRASES = [
+  // Bài 1
+  {en:"My thoughts exactly",vi:"Tôi cũng nghĩ vậy",note:"Dùng khi đồng ý hoàn toàn với ai đó",lesson:1},
+  {en:"I beg to differ",vi:"Tôi có quan điểm khác / Tôi không đồng ý",note:"Lịch sự hơn 'I disagree'",lesson:1},
+  {en:"That's a bit of a stretch",vi:"Nói vậy thì hơi quá / hơi khiên cưỡng",note:"Dùng khi ai đó nói điều hơi cường điệu",lesson:1},
+  {en:"agree to disagree",vi:"Đồng ý là chúng ta có ý kiến khác nhau",note:"Chấp nhận bất đồng mà không ai thắng cuộc",lesson:1},
+  {en:"all sorts of",vi:"tất cả các loại...",note:"all sorts of + N (danh từ số nhiều)",lesson:1},
+  {en:"heavily rely on",vi:"dựa vào một cách nặng nề",note:"heavily (adv) bổ nghĩa cho động từ rely",lesson:1},
+  // Bài 2
+  {en:"I need a favour",vi:"Tôi muốn nhờ bạn một việc",note:"Cách mở đầu lịch sự khi nhờ vả",lesson:2},
+  {en:"You'd really be helping us out if...",vi:"Bạn sẽ giúp chúng tôi rất nhiều nếu...",note:"Cấu trúc lịch sự để đề nghị",lesson:2},
+  {en:"I promise this won't become the norm",vi:"Tôi hứa đây sẽ không trở thành thông lệ",note:"Dùng khi xin ngoại lệ một lần",lesson:2},
+  {en:"Let me see what I can do",vi:"Để tôi xem tôi có thể giúp được gì",note:"Phản hồi lịch sự khi được nhờ",lesson:2},
+  {en:"We can make an exception this time",vi:"Lần này chúng tôi có thể chấp nhận ngoại lệ",note:"",lesson:2},
+  {en:"We appreciate your business",vi:"Chúng tôi trân trọng việc hợp tác với bạn",note:"Câu kết thúc chuyên nghiệp",lesson:2},
+  {en:"It works both ways",vi:"Điều đó có lợi cho cả hai bên",note:"= win-win / đôi bên cùng có lợi",lesson:2},
+  {en:"I'll keep an eye out for it",vi:"Tôi sẽ để ý / chờ nhận email đó",note:"Dùng khi hứa chú ý theo dõi điều gì",lesson:2},
+  // Bài 3
+  {en:"As far as I know,...",vi:"Theo như tôi biết,...",note:"Mở đầu câu khi chia sẻ thông tin mình biết",lesson:3},
+  {en:"I mean,...",vi:"Ý mình là...",note:"Dùng để giải thích hoặc làm rõ điều vừa nói",lesson:3},
+  {en:"I suppose...",vi:"Mình nghĩ rằng...",note:"Bày tỏ ý kiến với chút không chắc chắn",lesson:3},
+  {en:"No way!",vi:"Không đời nào! / Không đúng đâu!",note:"Thể hiện sự không đồng ý mạnh mẽ, ngạc nhiên",lesson:3},
+  {en:"I see what you mean.",vi:"Mình hiểu ý cậu rồi.",note:"Dùng khi hiểu ra quan điểm của người khác",lesson:3},
+  {en:"Let's see...",vi:"Để xem nào...",note:"Dùng khi suy nghĩ hoặc tìm kiếm câu trả lời",lesson:3},
+  {en:"What about...?",vi:"Thế còn... thì sao?",note:"Giới thiệu một điểm mới vào cuộc thảo luận",lesson:3},
+  {en:"I suppose you could say...",vi:"Có thể nói rằng...",note:"Cách nêu ý kiến lịch sự, không áp đặt",lesson:3},
+  {en:"I don't think...",vi:"Mình không nghĩ rằng...",note:"Bày tỏ sự không đồng ý nhẹ nhàng",lesson:3},
+  {en:"It looks like...",vi:"Có vẻ như...",note:"Dùng khi đưa ra nhận xét dựa trên bằng chứng",lesson:3},
+  {en:"...compared with...",vi:"So với...",note:"Dùng để so sánh hai thứ",lesson:3},
+  {en:"However + adj + S + might get",vi:"Cho dù S có adj đến mấy đi nữa...",note:"However smart you might get = dù bạn có thông minh đến đâu",lesson:3},
+  // Bài 4
+  {en:"altogether",vi:"tổng cộng",note:"Altogether the park covers 170 acres",lesson:4},
+  {en:"I would imagine...",vi:"Tôi đoán / tôi nghĩ là...",note:"Lịch sự, không chắc chắn hoàn toàn",lesson:4},
+  {en:"get back to you",vi:"liên hệ lại sau",note:"I hope to get back to you soon",lesson:4},
+  {en:"look forward to + V-ing",vi:"mong chờ việc gì đó",note:"We look forward to hearing from you",lesson:4},
+  {en:"worth it",vi:"đáng công, xứng đáng",note:"The walk is long but it's worth it",lesson:4},
+  {en:"go from strength to strength",vi:"ngày càng phát triển mạnh mẽ",note:"Idiom: mô tả sự tiến bộ liên tục",lesson:4},
+  {en:"the real highlight",vi:"điểm nhấn thực sự / phần hay nhất",note:"That boat trip was the real highlight",lesson:4},
+  {en:"be well known to",vi:"được nhiều người biết đến",note:"Toby will be well known to many of you",lesson:4},
+  {en:"not all that mobile",vi:"không đi lại linh hoạt lắm",note:"Mô tả lịch sự người gặp khó khăn di chuyển",lesson:4},
+  {en:"when the path forks",vi:"khi con đường chia thành hai nhánh",note:"Hướng dẫn đường: fork = ngã rẽ",lesson:4},
+  {en:"adapt to survive",vi:"thích nghi để sinh tồn",note:"Many animals must adapt to survive in their habitat",lesson:4},
+  {en:"feel devastated",vi:"cảm thấy sụp đổ, suy sụp",note:"I felt devastated when I lost the competition",lesson:4},
+  {en:"as expected",vi:"như kỳ vọng",note:"≠ unexpected (không ngờ đến)",lesson:4}
+];
+
+const GRAMMAR = [
+  {title:"Câu điều kiện loại 0",badge:"Type 0",
+   formula:"If + S + <strong>V (hiện tại)</strong>, S + <strong>V (hiện tại)</strong>",
+   func:"Diễn tả sự thật hiển nhiên, quy luật khoa học",
+   examples:["If water reaches 100°C, it boils.","If you mix red and blue, you get purple."],note:""},
+  {title:"Câu điều kiện loại 1",badge:"Type 1",
+   formula:"If + S + <strong>V (hiện tại)</strong>, S + <strong>will + V</strong>",
+   func:"Giả định có thể xảy ra ở hiện tại / tương lai",
+   examples:["If it rains, we will cancel the trip.","If you study hard, you will pass."],note:""},
+  {title:"Câu điều kiện loại 2",badge:"Type 2",
+   formula:"If + S + <strong>V (quá khứ)</strong>, S + <strong>would + V</strong>",
+   func:"Giả định không có thật ở hiện tại",
+   examples:["If I were rich, I would travel the world.","If she knew the answer, she would tell you."],
+   note:"Dùng 'were' cho mọi chủ ngữ (chuẩn văn phong)"},
+  {title:"Câu điều kiện loại 3",badge:"Type 3",
+   formula:"If + S + <strong>had V3</strong>, S + <strong>would have V3</strong>",
+   func:"Giả định không có thật trong quá khứ — thể hiện sự nuối tiếc",
+   examples:["If I had studied harder, I would have passed.","If she had left earlier, she would not have missed the bus."],note:""},
+  {title:"Đảo ngữ – Loại 3",badge:"Inversion",
+   formula:"<strong>Had</strong> + S + V3, S + <strong>would have V3</strong>",
+   func:"Bỏ 'If', đảo 'Had' lên đầu để nhấn mạnh",
+   examples:["Had there not been a medic present, the victim would not have survived.","Had she left earlier, she wouldn't have been late."],
+   note:"Câu gốc: If there had not been... → Đảo: Had there not been..."},
+  {title:"Subjunctive – require that",badge:"Subjunctive",
+   formula:"require <strong>(that)</strong> + S + <strong>V nguyên mẫu</strong>",
+   func:"Sau 'require that', động từ ở dạng nguyên mẫu không chia",
+   examples:["The law requires that every factory have a safety inspection.","She requires that he submit the report by Friday."],
+   note:"Không dùng 'to V' — dùng V nguyên mẫu: 'have', 'submit', 'be'..."},
+  {title:"used to + V",badge:"Used to",
+   formula:"S + <strong>used to</strong> + V (nguyên mẫu)",
+   func:"Diễn tả hành động đã từng xảy ra thường xuyên trong quá khứ, nay không còn nữa",
+   examples:["I used to live in the countryside.","She used to walk to school every day."],
+   note:"get used to V-ing / N = quen với việc gì (hiện tại)"},
+  {title:"However + adj + S + might get",badge:"Concession",
+   formula:"<strong>However</strong> + adj + S + <strong>might get</strong>, ...",
+   func:"Diễn tả sự nhượng bộ: dù... đến mấy đi nữa",
+   examples:["However smart you might get, luck still matters.","However bored a teenager might get, escape on foot was impossible."],
+   note:"= No matter how + adj + S + might be"},
+  {title:"N + V-ing (Mệnh đề quan hệ rút gọn)",badge:"Participle",
+   formula:"<strong>N</strong> + <strong>V-ing</strong>",
+   func:"Rút gọn mệnh đề quan hệ: N mà đang V",
+   examples:["The car making noise = the car that is making noise.","The dust trail raked up by the car = vệt bụi do xe tạo ra."],
+   note:"N + V-ing = N that is/was V-ing"},
+  {title:"be made up of",badge:"Passive",
+   formula:"S + <strong>be made up of</strong> + N",
+   func:"Diễn tả thành phần cấu tạo của một thứ gì đó",
+   examples:["Earth's atmosphere is made up of nitrogen and oxygen.","The team is made up of five members."],
+   note:"= consist of / be composed of"},
+  {title:"Thì hiện tại hoàn thành",badge:"Present Perfect",
+   formula:"S + <strong>have / has</strong> + <strong>V3 / V-ed</strong>",
+   func:"Biểu đạt sự việc đã hoàn thành đến thời điểm hiện tại — kinh nghiệm hoặc trạng thái còn liên quan hiện tại",
+   examples:["She has visited Paris three times.","The twinning link has gone from strength to strength.","It is 25 years since the association was founded."],
+   note:"≠ Quá khứ đơn: 'Hôm qua em ăn cơm' (QKĐ) vs 'Từ hôm qua đến giờ em đã ăn cơm 3 lần' (HTHT)"},
+  {title:"because vs because of",badge:"Linking",
+   formula:"<strong>because</strong> + S + V &nbsp;|&nbsp; <strong>because of</strong> + N",
+   func:"Diễn tả nguyên nhân — because đứng trước mệnh đề, because of đứng trước danh từ",
+   examples:["Numbers were limited because the venue was small.","Numbers were limited because of the venue.","She was late because of the traffic."],note:""}
+];
+
+// ═══════════════ STATE ═══════════════
+let activeLesson='all', activePOS='all', activeTab='list', searchQ='';
+let fcDeck=[], fcIdx=0, fcKnow=0, fcUnknow=0;
+let qMode='en-vi', qDeck=[], qIdx=0, qCorrect=0, qWrong=0, qAnswered=false, quizReady=false;
+
+// ═══════════════ UTILS ═══════════════
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function speakW(t){if(!window.speechSynthesis)return;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.85;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function filteredVocab(){
+  return VOCAB.filter(v=>{
+    if(activeLesson!=='all'&&v.lesson!=activeLesson)return false;
+    if(activePOS!=='all'){if(activePOS==='phrase')return v.pos==='phrase';if(!v.pos.startsWith(activePOS))return false;}
+    if(searchQ){const q=searchQ.toLowerCase();return v.w.toLowerCase().includes(q)||v.vi.toLowerCase().includes(q);}
+    return true;
+  });
+}
+
+// ═══════════════ TAB / LESSON ═══════════════
+function goTab(name){
+  activeTab=name;
+  document.querySelectorAll('.ntab').forEach((t,i)=>{t.classList.toggle('active',['list','phrase','grammar','flash','quiz'][i]===name);});
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='list')renderList();
+  if(name==='flash'){buildFC();renderFC();}
+  if(name==='quiz'){if(!quizReady)startQuiz();}
+  if(name==='phrase')renderPhrases();
+  if(name==='grammar')renderGrammar();
+}
+function setLesson(l){
+  activeLesson=l;
+  ['all','1','2','3','4'].forEach(x=>{const el=document.getElementById('lb-'+x);if(el)el.classList.toggle('active',x===l);});
+  if(activeTab==='list')renderList();
+  if(activeTab==='flash'){buildFC();renderFC();}
+  if(activeTab==='quiz')startQuiz();
+}
+
+// ═══════════════ WORD LIST ═══════════════
+function filterList(q){searchQ=q;renderList();}
+function setPOS(p,el){activePOS=p;document.querySelectorAll('.tag').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderList();}
+function renderList(){
+  const list=filteredVocab();
+  const g=document.getElementById('word-grid');
+  if(!list.length){g.innerHTML='<div style="color:var(--muted);padding:20px">Không tìm thấy từ nào.</div>';return;}
+  g.innerHTML=list.map(v=>`<div class="wcard">
+    <div class="wcard-top">
+      <div class="wcard-word">${v.w}</div>
+      ${v.pos!=='phrase'?`<span class="wcard-pos">${v.pos}</span>`:''}
+      <span class="wcard-lesson l${v.lesson}">Bài ${v.lesson}</span>
+      ${v.pos!=='phrase'?`<button class="abtn" onclick="speakW(${JSON.stringify(v.w)})">🔊</button>`:''}
+    </div>
+    <div class="wcard-meaning">${v.vi}</div>
+    <div class="wcard-example">${v.ex}</div>
+    ${v.note?`<div class="wcard-note">💡 ${v.note}</div>`:''}
+  </div>`).join('');
+}
+renderList();
+
+// ═══════════════ PHRASES ═══════════════
+function renderPhrases(){
+  [1,2,3,4].forEach(ls=>{
+    const el=document.getElementById('phrases-l'+ls);
+    if(!el)return;
+    el.innerHTML=PHRASES.filter(p=>p.lesson===ls).map(p=>`<div class="pcard">
+      <div class="pcard-en">"${p.en}" <button class="abtn" onclick="speakW(${JSON.stringify(p.en)})">🔊</button></div>
+      <div class="pcard-vi">→ ${p.vi}</div>
+      ${p.note?`<div class="pcard-note">💡 ${p.note}</div>`:''}
+    </div>`).join('');
+  });
+}
+
+// ═══════════════ GRAMMAR ═══════════════
+function renderGrammar(){
+  document.getElementById('grammar-grid').innerHTML=GRAMMAR.map(g=>`<div class="gcard">
+    <h3>${g.title} <span class="badge">${g.badge}</span></h3>
+    <div class="formula">${g.formula}</div>
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px">📌 ${g.func}</div>
+    <div class="example-box">${g.examples.map(e=>'• '+e).join('<br>')}</div>
+    ${g.note?`<div class="note">💡 ${g.note}</div>`:''}
+  </div>`).join('');
+}
+
+// ═══════════════ FLASHCARD ═══════════════
+function buildFC(){
+  const pool=VOCAB.filter(v=>activeLesson==='all'||v.lesson==activeLesson);
+  const phraseCards=PHRASES.filter(p=>activeLesson==='all'||p.lesson==activeLesson)
+    .map(p=>({w:p.en,pos:'phrase',vi:p.vi,ex:p.note||'',lesson:p.lesson,isPhrase:true}));
+  fcDeck=[...pool,...phraseCards];fcIdx=0;fcKnow=0;fcUnknow=0;
+}
+function curFC(){return fcDeck[fcIdx];}
+function renderFC(){
+  if(!fcDeck.length)return;
+  const v=curFC();const isPh=v.isPhrase;
+  document.getElementById('fc-main').textContent=v.w;
+  document.getElementById('fc-sub-f').textContent=isPh?'Cụm từ / Idiom':`(${v.pos})`;
+  document.getElementById('fc-type-f').textContent=isPh?'CỤM TỪ':'TỪ VỰNG';
+  document.getElementById('fc-answer').textContent=v.vi;
+  document.getElementById('fc-ex').textContent=v.ex;
+  ['fc-badge-f','fc-badge-b'].forEach(id=>{
+    const el=document.getElementById(id);el.textContent='Bài '+v.lesson;el.className='fc-lesson-badge l'+v.lesson;
+  });
+  document.getElementById('fc-prog').textContent=`Thẻ ${fcIdx+1} / ${fcDeck.length}`;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  document.getElementById('fc-prev').disabled=fcIdx===0;
+  document.getElementById('fc-next').disabled=fcIdx===fcDeck.length-1;
+  updateStats();
+}
+function flipFC(){document.getElementById('fc-inner').classList.toggle('flipped');}
+function moveFC(d){fcIdx=Math.max(0,Math.min(fcDeck.length-1,fcIdx+d));renderFC();}
+function markFC(k){if(k)fcKnow++;else fcUnknow++;updateStats();if(fcIdx<fcDeck.length-1){fcIdx++;renderFC();}}
+function updateStats(){
+  document.getElementById('st-k').textContent=fcKnow;
+  document.getElementById('st-u').textContent=fcUnknow;
+  document.getElementById('st-l').textContent=fcDeck.length-fcKnow-fcUnknow;
+}
+function shuffleFC(){fcDeck=shuffle(fcDeck);fcIdx=0;fcKnow=0;fcUnknow=0;updateStats();renderFC();}
+function resetFC(){buildFC();renderFC();}
+buildFC();renderFC();
+
+// ═══════════════ QUIZ ═══════════════
+const QMODE_MAP={'en-vi':'qm-en','vi-en':'qm-vi','fill':'qm-ex','phrase':'qm-ph','mix':'qm-mx'};
+function setQMode(m){qMode=m;Object.values(QMODE_MAP).forEach(id=>document.getElementById(id).classList.remove('active'));document.getElementById(QMODE_MAP[m]).classList.add('active');startQuiz();}
+function startQuiz(){
+  quizReady=true;
+  const pool=VOCAB.filter(v=>activeLesson==='all'||v.lesson==activeLesson);
+  const phrasePool=PHRASES.filter(p=>activeLesson==='all'||p.lesson==activeLesson);
+  if(qMode==='phrase')qDeck=shuffle(phrasePool).map(p=>({type:'phrase',item:p}));
+  else if(qMode==='fill')qDeck=shuffle(pool.filter(v=>v.pos!=='phrase')).map(v=>({type:'fill',item:v}));
+  else if(qMode==='mix'){
+    const vC=shuffle(pool).slice(0,Math.ceil(pool.length*.6)).map(v=>({type:Math.random()>.5?'en-vi':'vi-en',item:v}));
+    const pC=shuffle(phrasePool).slice(0,Math.ceil(phrasePool.length*.4)).map(p=>({type:'phrase',item:p}));
+    qDeck=shuffle([...vC,...pC]);
+  }else qDeck=shuffle(pool).map(v=>({type:qMode,item:v}));
+  qIdx=0;qCorrect=0;qWrong=0;qAnswered=false;
+  document.getElementById('quiz-body').style.display='';
+  document.getElementById('quiz-result').style.display='none';
+  renderQ();
+}
+function shuffleAndStart(){qDeck=shuffle(qDeck);qIdx=0;qCorrect=0;qWrong=0;qAnswered=false;document.getElementById('quiz-body').style.display='';document.getElementById('quiz-result').style.display='none';renderQ();}
+function renderQ(){
+  qAnswered=false;
+  document.getElementById('q-fb').className='fb';
+  document.getElementById('q-next-btn').style.display='none';
+  const total=qDeck.length;
+  document.getElementById('q-num').textContent=`Câu ${qIdx+1} / ${total}`;
+  document.getElementById('q-c').textContent=qCorrect;
+  document.getElementById('q-w').textContent=qWrong;
+  document.getElementById('pfill').style.width=`${(qIdx/total)*100}%`;
+  const {type,item}=qDeck[qIdx];
+  let label,txt,hint,correct,opts;
+  const lessonPool=VOCAB.filter(v=>activeLesson==='all'||v.lesson==activeLesson);
+  if(type==='en-vi'){
+    label='Từ tiếng Anh có nghĩa là gì?';
+    txt=`${item.w} <button class="abtn" onclick="speakW(${JSON.stringify(item.w)})">🔊</button>`;
+    hint=`(${item.pos})`;correct=item.vi;
+    opts=getOpts(lessonPool,'vi',item.vi);
+  }else if(type==='vi-en'){
+    label='Từ tiếng Việt dịch sang tiếng Anh là gì?';
+    txt=item.vi;hint=`(${item.pos})`;correct=item.w;
+    opts=getOpts(lessonPool,'w',item.w);
+  }else if(type==='fill'){
+    label='Chọn từ đúng để hoàn thành câu:';
+    const blank=item.ex.replace(new RegExp(item.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_____');
+    txt=blank;hint=`Gợi ý nghĩa: ${item.vi}`;correct=item.w;
+    opts=getOpts(lessonPool.filter(v=>v.pos===item.pos&&v.w!==item.w),'w',item.w);
+    if(!opts.includes(item.w))opts[0]=item.w;
+  }else{
+    label='Cụm từ tiếng Anh này nghĩa là gì?';
+    txt=`"${item.en}" <button class="abtn" onclick="speakW(${JSON.stringify(item.en)})">🔊</button>`;
+    hint='';correct=item.vi;
+    const decoys=shuffle(PHRASES.filter(p=>p.vi!==item.vi)).slice(0,3).map(p=>p.vi);
+    opts=shuffle([item.vi,...decoys]);
+  }
+  document.getElementById('q-lbl').textContent=label;
+  document.getElementById('q-txt').innerHTML=txt;
+  document.getElementById('q-hint').textContent=hint;
+  const container=document.getElementById('q-opts');
+  container.innerHTML='';
+  shuffle(opts).forEach(o=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>checkQ(b,o,correct,item,type);container.appendChild(b);
+  });
+}
+function getOpts(pool,field,correct){
+  const others=shuffle(pool.filter(v=>v[field]&&v[field]!==correct)).slice(0,3).map(v=>v[field]);
+  const all=[correct,...others];while(all.length<4)all.push('—');return all;
+}
+function checkQ(btn,chosen,correct,item,type){
+  if(qAnswered)return;qAnswered=true;
+  document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.textContent===correct)o.classList.add('correct');});
+  const fb=document.getElementById('q-fb');
+  if(chosen===correct){
+    btn.classList.add('correct');qCorrect++;
+    const spk=type==='phrase'?item.en:item.w;
+    fb.className='fb show ok';
+    fb.innerHTML=`✅ <strong>Chính xác!</strong> <button class="abtn" onclick="speakW(${JSON.stringify(spk)})">🔊</button> <em>${spk}</em> = ${correct}`;
+  }else{
+    btn.classList.add('wrong');qWrong++;
+    fb.className='fb show err';
+    fb.innerHTML=`❌ <strong>Sai rồi.</strong> Đáp án đúng: <strong>${correct}</strong>`;
+  }
+  document.getElementById('q-c').textContent=qCorrect;
+  document.getElementById('q-w').textContent=qWrong;
+  if(qIdx<qDeck.length-1)document.getElementById('q-next-btn').style.display='';
+  else setTimeout(showResult,700);
+}
+function nextQ(){qIdx++;renderQ();}
+function showResult(){
+  document.getElementById('quiz-body').style.display='none';
+  document.getElementById('quiz-result').style.display='';
+  const total=qDeck.length;const pct=Math.round((qCorrect/total)*100);
+  const color=pct>=80?'var(--green)':pct>=50?'var(--yellow)':'var(--red)';
+  const ring=document.getElementById('res-ring');ring.style.borderColor=color;ring.style.color=color;ring.textContent=pct+'%';
+  document.getElementById('res-big').textContent=`${qCorrect} / ${total}`;
+  document.getElementById('res-sub').textContent=pct===100?'🎉 Hoàn hảo!':pct>=80?'🌟 Rất tốt! Tiếp tục phát huy!':pct>=60?'👍 Khá ổn! Ôn lại từ sai nhé':pct>=40?'📚 Cần cố gắng thêm!':'💪 Xem lại danh sách từ và thử lại!';
+}
+</script>
+</body>
+</html>
