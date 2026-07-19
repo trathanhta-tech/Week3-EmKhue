@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn Tập Từ Vựng – 4 Bài Học</title>
+<title>Ôn Tập Từ Vựng – 5 Bài Học</title>
 <style>
 :root {
   --bg:#0c0f1a; --s1:#141928; --s2:#1c2235; --s3:#232b40;
@@ -56,6 +56,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .wcard-lesson.l2{background:rgba(52,211,153,.12);color:var(--green);}
 .wcard-lesson.l3{background:rgba(251,191,36,.12);color:var(--yellow);}
 .wcard-lesson.l4{background:rgba(244,114,182,.12);color:var(--pink);}
+.wcard-lesson.l5{background:rgba(45,212,191,.12);color:#2dd4bf;}
 .wcard-meaning{font-size:0.92rem;color:var(--text);margin-bottom:6px;}
 .wcard-example{font-size:0.81rem;color:var(--muted);font-style:italic;border-left:3px solid var(--border2);padding-left:10px;line-height:1.5;}
 .wcard-note{margin-top:8px;font-size:0.78rem;color:var(--purple);background:rgba(167,139,250,.08);border-radius:6px;padding:6px 10px;}
@@ -98,6 +99,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
 .fc-lesson-badge.l2{background:rgba(52,211,153,.15);color:var(--green);}
 .fc-lesson-badge.l3{background:rgba(251,191,36,.15);color:var(--yellow);}
 .fc-lesson-badge.l4{background:rgba(244,114,182,.15);color:var(--pink);}
+.fc-lesson-badge.l5{background:rgba(52,211,153,.18);color:#2dd4bf;}
 .fc-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
 .nav-circle{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--s2);color:var(--text);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
 .nav-circle:hover{border-color:var(--accent);color:var(--accent2);}
@@ -171,6 +173,7 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
   <button class="lbtn" id="lb-2" onclick="setLesson('2')">🟢 Bài 2 – Payment Terms</button>
   <button class="lbtn" id="lb-3" onclick="setLesson('3')">🟡 Bài 3 – Space &amp; Stories</button>
   <button class="lbtn" id="lb-4" onclick="setLesson('4')">🩷 Bài 4 – IELTS Listening</button>
+  <button class="lbtn" id="lb-5" onclick="setLesson('5')">🩵 Bài 5 – Food Science &amp; Archaeology</button>
 </div>
 
 <!-- PANEL: WORD LIST -->
@@ -201,6 +204,8 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,san
   <div class="phrase-grid" id="phrases-l3"></div>
   <div class="sec-head">Cụm từ hữu ích – Bài 4: IELTS Listening / Town Twinning</div>
   <div class="phrase-grid" id="phrases-l4"></div>
+  <div class="sec-head">Cụm từ – Bài 5: Food Science &amp; Archaeology</div>
+  <div class="phrase-grid" id="phrases-l5"></div>
 </div>
 
 <!-- PANEL: GRAMMAR -->
@@ -409,8 +414,74 @@ const VOCAB = [
   {w:"fork in a path",pos:"n.",vi:"ngã rẽ, chỗ đường chia nhánh",ex:"When the path forks, take the right-hand path.",lesson:4},
   {w:"rectangular",pos:"adj.",vi:"hình chữ nhật",ex:"The kitchen gardens are rectangular and walled.",lesson:4},
   {w:"patent",pos:"n.",vi:"bằng sáng chế",ex:"She filed a patent for her new invention.",lesson:4,note:"patent ≠ patience"},
-  {w:"authorize",pos:"v.",vi:"ủy quyền, cấp phép",ex:"The manager authorized the payment.",lesson:4,note:"authority (n: chính quyền) → authorize (v)"}
+  {w:"authorize",pos:"v.",vi:"ủy quyền, cấp phép",ex:"The manager authorized the payment.",lesson:4,note:"authority (n: chính quyền) → authorize (v)"},
+  // BÀI 5 – Food Science & Archaeology
+  // 5a. Food Science
+  {w:"vegan alternative",pos:"n.",vi:"sản phẩm thay thế thuần chay",ex:"You're making a vegan alternative to eggs.",lesson:5},
+  {w:"animal products",pos:"n.",vi:"sản phẩm từ động vật",ex:"Something that doesn't use animal products.",lesson:5},
+  {w:"chickpeas",pos:"n.",vi:"đậu gà",ex:"I'm using chickpeas as an egg alternative.",lesson:5},
+  {w:"reuse waste food",pos:"phrase",vi:"tái sử dụng thực phẩm thừa",ex:"His project is about reusing waste food.",lesson:5},
+  {w:"stale bread",pos:"n.",vi:"bánh mì cũ, ôi thiu",ex:"Breaking the stale bread down to a paste.",lesson:5},
+  {w:"paste",pos:"n.",vi:"hỗn hợp sệt, bột nhão",ex:"He broke the bread down to a paste.",lesson:5},
+  {w:"straightforward",pos:"adj.",vi:"đơn giản, dễ hiểu",ex:"The basic process was quite straightforward.",lesson:5},
+  {w:"3D printing",pos:"n.",vi:"in 3D",ex:"They used 3D printing to make the paste into biscuits.",lesson:5},
+  {w:"appetizing",pos:"adj.",vi:"hấp dẫn, ngon miệng",ex:"They added fruit to make them a more appetizing colour.",lesson:5},
+  {w:"samples",pos:"n.",vi:"mẫu thử",ex:"I'm going to send the restaurants some samples.",lesson:5},
+  {w:"touch sensitive sensors",pos:"n.",vi:"cảm biến cảm ứng (chạm)",ex:"They developed touch sensitive sensors for food labels.",lesson:5},
+  {w:"smooth",pos:"adj.",vi:"trơn, mịn",ex:"When the label's smooth, the food is fresh.",lesson:5},
+  {w:"bumps",pos:"n.",vi:"vết gồ ghề, chỗ lồi",ex:"You can feel bumps on the label when food has gone bad.",lesson:5},
+  {w:"visually impaired",pos:"adj.",vi:"khiếm thị",ex:"The sensor helps visually impaired people know if food is safe.",lesson:5},
+  {w:"fit to eat",pos:"phrase",vi:"ăn được, còn dùng được",ex:"They wanted to know whether food was fit to eat.",lesson:5},
+  {w:"drug storage",pos:"n.",vi:"bảo quản thuốc",ex:"It might be really good for drug storage in hospitals.",lesson:5},
+  {w:"pharmacies",pos:"n.",vi:"hiệu thuốc, nhà thuốc",ex:"The system could be used in hospitals and pharmacies.",lesson:5},
+  {w:"joint of meat",pos:"n.",vi:"miếng thịt lớn (chưa cắt)",ex:"It could show how many kilograms a joint of meat is.",lesson:5},
+  {w:"food trends",pos:"n.",vi:"xu hướng thực phẩm",ex:"She read an article about food trends.",lesson:5},
+  {w:"eating habits",pos:"n.",vi:"thói quen ăn uống",ex:"The article predicts how eating habits might change.",lesson:5},
+  {w:"local products",pos:"n.",vi:"sản phẩm địa phương",ex:"There will be more focus on local products.",lesson:5},
+  {w:"imported foods",pos:"n.",vi:"thực phẩm nhập khẩu",ex:"The shops are still full of imported foods.",lesson:5,note:"exported food = thực phẩm xuất khẩu"},
+  {w:"proactive",pos:"adj.",vi:"chủ động",ex:"They need to be more proactive to address that.",lesson:5,note:"proactively (adv): một cách chủ động"},
+  {w:"address",pos:"v.",vi:"giải quyết, xử lý (vấn đề)",ex:"We need to address this issue immediately.",lesson:5},
+  {w:"motivate consumers",pos:"phrase",vi:"thúc đẩy người tiêu dùng",ex:"We need to somehow motivate consumers to change.",lesson:5},
+  {w:"reduction",pos:"n.",vi:"sự giảm bớt",ex:"There is a need for a reduction in unnecessary packaging.",lesson:5,note:"reduce = decrease (v) ≠ increase"},
+  {w:"unnecessary packaging",pos:"n.",vi:"bao bì không cần thiết",ex:"Supermarkets still use a lot of unnecessary packaging.",lesson:5},
+  {w:"gluten free",pos:"adj.",vi:"không chứa gluten",ex:"There's more interest in gluten and lactose free food.",lesson:5,note:"lactose free = không chứa lactose"},
+  {w:"allergies",pos:"n.",vi:"dị ứng",ex:"These foods are good for people with allergies.",lesson:5,note:"food poisoning = ngộ độc thực phẩm"},
+  {w:"food intolerances",pos:"n.",vi:"không dung nạp thực phẩm",ex:"Many people suffer from food intolerances.",lesson:5},
+  {w:"diagnosed",pos:"v.",vi:"được chẩn đoán",ex:"Even if they haven't been diagnosed with an allergy.",lesson:5},
+  {w:"branded products",pos:"n.",vi:"sản phẩm có thương hiệu",ex:"The number of branded products related to celebrity chefs has grown.",lesson:5},
+  {w:"celebrity chefs",pos:"n.",vi:"đầu bếp nổi tiếng",ex:"People buy spice mixes related to celebrity chefs.",lesson:5},
+  {w:"spice mixes",pos:"n.",vi:"hỗn hợp gia vị",ex:"She bought a ready made spice mix for chicken.",lesson:5},
+  {w:"ready made",pos:"adj.",vi:"làm sẵn",ex:"I bought a ready made spice mix that tasted of nothing.",lesson:5},
+  {w:"ghost kitchens",pos:"n.",vi:"bếp ma (chỉ nấu để giao hàng)",ex:"Ghost kitchens are used to produce takeaway food.",lesson:5},
+  {w:"takeaway food",pos:"n.",vi:"đồ ăn mang đi",ex:"They only produce takeaway food for delivery.",lesson:5},
+  {w:"cooking facility",pos:"n.",vi:"cơ sở nấu ăn",ex:"It is a cooking facility just for delivery meals.",lesson:5},
+  {w:"health concerns",pos:"n.",vi:"vấn đề sức khỏe",ex:"People use mushrooms to treat different health concerns.",lesson:5},
+  {w:"varieties",pos:"n.",vi:"các loại, chủng loại",ex:"It's hard to know which varieties are safe to eat.",lesson:5},
+  // 5b. Archaeology – Céide Fields
+  {w:"archaeology",pos:"n.",vi:"khảo cổ học",ex:"She is an archaeology student giving a presentation.",lesson:5,note:"archaeologist = nhà khảo cổ học"},
+  {w:"Neolithic",pos:"adj.",vi:"thuộc thời đồ đá mới",ex:"This is one of the largest Neolithic sites in the world.",lesson:5},
+  {w:"bog",pos:"n.",vi:"đầm lầy than bùn",ex:"Local people were digging in the bog.",lesson:5},
+  {w:"predate",pos:"v.",vi:"có trước, xuất hiện trước",ex:"The walls must predate the bog that grew over them.",lesson:5},
+  {w:"subsequently",pos:"adv.",vi:"sau đó",ex:"The bog subsequently grew over the ancient walls.",lesson:5},
+  {w:"iron probes",pos:"n.",vi:"que thăm dò bằng sắt",ex:"He inserted iron probes into the bog to map the stones.",lesson:5},
+  {w:"carbon dating",pos:"n.",vi:"phương pháp định tuổi bằng carbon",ex:"Carbon dating proved the site was over 5,000 years old.",lesson:5},
+  {w:"settlement",pos:"n.",vi:"khu định cư",ex:"The remains of the settlement are extremely well preserved.",lesson:5},
+  {w:"saturated",pos:"adj.",vi:"bão hòa, ngấm đầy nước",ex:"The soil is so saturated that plants don't fully decay.",lesson:5},
+  {w:"accumulate",pos:"v.",vi:"tích tụ, tích lũy",ex:"Dead plants accumulate in layers in the bog.",lesson:5},
+  {w:"peat",pos:"n.",vi:"than bùn",ex:"The acidity of the peat preserves objects very well.",lesson:5,note:"acidity = tính axit / deficiency = sự thiếu hụt"},
+  {w:"permanent settlement",pos:"n.",vi:"khu định cư cố định/lâu dài",ex:"They lived in permanent settlements and built bigger houses.",lesson:5},
+  {w:"innovation",pos:"n.",vi:"sự đổi mới, cải tiến",ex:"Cooking indoors was one of many Neolithic innovations.",lesson:5},
+  {w:"pottery",pos:"n.",vi:"đồ gốm",ex:"Pottery was a new technology that Neolithic settlers brought to Ireland.",lesson:5},
+  {w:"fragments",pos:"n.",vi:"mảnh vỡ",ex:"Fragments of Neolithic pots have been found at the site.",lesson:5},
+  {w:"paddocks",pos:"n.",vi:"bãi rào nhỏ để chăn thả gia súc",ex:"The fields were mainly used as paddocks for animals to graze in.",lesson:5},
+  {w:"rotational grazing",pos:"n.",vi:"luân phiên chăn thả",ex:"They used rotational grazing to prevent overgrazing.",lesson:5,note:"overgrazing = chăn thả quá mức / regrowth = sự mọc lại"},
+  {w:"extended family",pos:"n.",vi:"gia đình mở rộng (nhiều thế hệ)",ex:"Each plot of land was large enough to sustain an extended family.",lesson:5},
+  {w:"abruptly",pos:"adv.",vi:"đột ngột",ex:"This way of life at Céide ceased abruptly.",lesson:5},
+  {w:"crop rotation",pos:"n.",vi:"luân canh cây trồng",ex:"The crop rotation system was not sustainable.",lesson:5,note:"intensive (adj) = thâm canh / sustainable (adj) = bền vững"},
+  {w:"climatic pressures",pos:"n.",vi:"áp lực khí hậu",ex:"There were also climatic pressures that led to abandonment.",lesson:5},
+  {w:"abandonment",pos:"n.",vi:"sự bỏ hoang, từ bỏ",ex:"The climatic changes led to the abandonment of farming.",lesson:5},
 ];
+
 
 const PHRASES = [
   // Bài 1
@@ -455,8 +526,21 @@ const PHRASES = [
   {en:"when the path forks",vi:"khi con đường chia thành hai nhánh",note:"Hướng dẫn đường: fork = ngã rẽ",lesson:4},
   {en:"adapt to survive",vi:"thích nghi để sinh tồn",note:"Many animals must adapt to survive in their habitat",lesson:4},
   {en:"feel devastated",vi:"cảm thấy sụp đổ, suy sụp",note:"I felt devastated when I lost the competition",lesson:4},
-  {en:"as expected",vi:"như kỳ vọng",note:"≠ unexpected (không ngờ đến)",lesson:4}
+  {en:"as expected",vi:"như kỳ vọng",note:"≠ unexpected (không ngờ đến)",lesson:4},
+  // Bài 5 – Food Science & Archaeology
+  {en:"play around with",vi:"thử nghiệm, tùy chỉnh thoải mái",note:"I had time to play around with different patterns",lesson:5},
+  {en:"thrown away",vi:"bị vứt bỏ",note:"bits of old bread that would have been thrown away",lesson:5},
+  {en:"come across",vi:"tình cờ gặp/tìm thấy",note:"I came across something on the Internet yesterday",lesson:5},
+  {en:"gone bad",vi:"bị hỏng (thức ăn)",note:"when the food has gone bad, you feel bumps on the label",lesson:5},
+  {en:"kept very quiet",vi:"được giữ kín",note:"It's all kept very quiet — the public don't know",lesson:5},
+  {en:"not aware of",vi:"không biết, không nhận thức được",note:"People aren't aware of that",lesson:5},
+  {en:"taking a big risk",vi:"chấp nhận rủi ro lớn",note:"They might be taking a big risk there",lesson:5},
+  {en:"predate the bog",vi:"xuất hiện/tồn tại trước khi đầm lầy hình thành",note:"The walls must be thousands of years old to predate the bog",lesson:5},
+  {en:"no one took him seriously",vi:"không ai coi trọng/lắng nghe anh ấy",note:"He wrote to the museum but no one took him seriously",lesson:5},
+  {en:"ceased abruptly",vi:"chấm dứt đột ngột",note:"This way of life at Céide ceased abruptly",lesson:5},
+  {en:"not sustainable",vi:"không bền vững",note:"The crop rotation system was very intensive and not sustainable",lesson:5},
 ];
+
 
 const GRAMMAR = [
   {title:"Câu điều kiện loại 0",badge:"Type 0",
@@ -548,7 +632,7 @@ function goTab(name){
 }
 function setLesson(l){
   activeLesson=l;
-  ['all','1','2','3','4'].forEach(x=>{const el=document.getElementById('lb-'+x);if(el)el.classList.toggle('active',x===l);});
+  ['all','1','2','3','4','5'].forEach(x=>{const el=document.getElementById('lb-'+x);if(el)el.classList.toggle('active',x===l);});
   if(activeTab==='list')renderList();
   if(activeTab==='flash'){buildFC();renderFC();}
   if(activeTab==='quiz')startQuiz();
@@ -577,7 +661,7 @@ renderList();
 
 // ═══════════════ PHRASES ═══════════════
 function renderPhrases(){
-  [1,2,3,4].forEach(ls=>{
+  [1,2,3,4,5].forEach(ls=>{
     const el=document.getElementById('phrases-l'+ls);
     if(!el)return;
     el.innerHTML=PHRASES.filter(p=>p.lesson===ls).map(p=>`<div class="pcard">
